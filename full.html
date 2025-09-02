@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Da Vincy Codex · RPPv5 · FULL FINAL</title>
+<meta name="description" content="Plantilla FULL FINAL (solo Full) del Da Vincy Codex — RPPv5">
+<style>
+  :root{
+    --bg:#0f172a; --ink:#e5e7eb; --muted:#94a3b8; --panel:#111827; --border:#334155;
+    --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; --r:14px; --nav:#0b1220;
+    --sidebar:270px;
+  }
+  [data-theme="light"]{
+    --bg:#f8fafc; --ink:#0b1220; --muted:#475569; --panel:#ffffff; --border:#cbd5e1; --nav:#eef2ff;
+  }
+  * { box-sizing: border-box; }
+  html,body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;margin:0}
+  /* Sidebar */
+  .sidebar{position:fixed;top:0;left:0;height:100vh;width:var(--sidebar);background:var(--nav);border-right:1px solid var(--border);padding:14px;overflow:auto;z-index:8}
+  .logo{font-weight:800;color:var(--accent);margin-bottom:8px;letter-spacing:.2px}
+  .nav a{display:block;padding:8px 10px;margin:6px 0;border-radius:10px;color:var(--ink);text-decoration:none;border:1px solid transparent}
+  .nav a:hover{background:rgba(56,189,248,.08);border-color:var(--border)}
+  .nav a.active{background:rgba(56,189,248,.18);border-color:rgba(56,189,248,.45)}
+  .nav .group{margin-top:10px;font-size:.85rem;color:var(--muted)}
+  /* Top sticky */
+  .top{position:sticky;top:0;background:linear-gradient(180deg,rgba(2,6,23,.95),rgba(2,6,23,.7));backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:7}
+  [data-theme="light"] .top{background:linear-gradient(180deg,rgba(248,250,252,.95),rgba(248,250,252,.7))}
+  .topinner{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 12px;margin-left:var(--sidebar)}
+  .chip, .topinner a{padding:6px 10px;border:1px solid var(--border);border-radius:999px;color:var(--ink);text-decoration:none}
+  .chip.btn{cursor:pointer;background:rgba(56,189,248,.10)}
+  /* Main */
+  .main{margin-left:var(--sidebar);padding:16px;max-width:1200px}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin:14px 0;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+  h1{color:var(--accent);margin:8px 0}
+  h2{color:var(--accent);font-size:1.15rem;margin:0 0 6px}
+  .muted{color:var(--muted)}
+  /* Collapsibles */
+  details{border:1px solid var(--border);border-radius:12px;background:rgba(2,6,23,.5);padding:10px;margin:10px 0}
+  [data-theme="light"] details{background:#f1f5f9}
+  summary{cursor:pointer;font-weight:700;color:var(--accent)}
+  .summary-note{display:block;color:var(--muted);font-weight:400;margin-top:6px}
+  /* Buttons + copy */
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);cursor:pointer}
+  .btn:active{transform:translateY(1px)}
+  .copyblock textarea, .copyblock pre{width:100%;min-height:76px;background:#0b1220;color:#e5e7eb;border:1px solid var(--border);border-radius:10px;padding:10px;overflow:auto}
+  [data-theme="light"] .copyblock textarea,[data-theme="light"] .copyblock pre{background:#f8fafc;color:#0b1220}
+  /* Progress/Gantt */
+  .progress{height:12px;background:#0b1220;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+  [data-theme="light"] .progress{background:#e2e8f0}
+  .bar{height:100%;background:linear-gradient(90deg,#22c55e,#38bdf8)}
+  .phase{display:flex;align-items:center;gap:8px;margin:6px 10px 6px 0}
+  /* Tooltip (glossary) */
+  .gloss{border-bottom:1px dotted var(--accent);cursor:help}
+  #tooltip{position:fixed;pointer-events:none;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:8px 10px;max-width:320px;box-shadow:0 8px 28px rgba(0,0,0,.35);display:none;z-index:9999}
+  /* Responsive sidebar */
+  .hamburger{display:none;position:fixed;top:10px;left:10px;z-index:9;background:rgba(56,189,248,.15);border:1px solid rgba(56,189,248,.45);border-radius:10px;padding:8px 10px;cursor:pointer}
+  @media (max-width: 980px){
+    :root{ --sidebar: 0px; }
+    .sidebar{transform:translateX(-100%);transition:transform .25s ease}
+    .sidebar.open{transform:translateX(0)}
+    .topinner{margin-left:0}
+    .main{margin-left:0}
+    .hamburger{display:block}
+  }
+</style>
+</head>
+<body>
+  <button class="hamburger" id="hamburger">☰</button>
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">Da Vincy · RPPv5 (FULL)</div>
+    <nav class="nav" id="nav">
+      <div class="group">Secciones</div>
+      <a href="#intro">📄 Introducción</a>
+      <a href="#gantt">📊 Panel Gantt</a>
+      <a href="#deliverables">📦 Entregables</a>
+      <a href="#library">📚 Biblioteca & Copy</a>
+      <a href="#glossary">💬 Glosario</a>
+      <a href="#log">📝 LOG</a>
+          <a href="#aiboost">🤖 AI Boost</a>
+    </nav>
+  </aside>
+
+  <nav class="top">
+    <div class="topinner">
+      <a href="#intro">Intro</a><a href="#gantt">Gantt</a><a href="#deliverables">Entregables</a><a href="#library">Biblioteca</a><a href="#glossary">Glosario</a><a href="#log">LOG</a>
+      <button class="chip btn" id="themeToggle" title="Cambiar tema">🌓 Tema</button>
+      <span class="chip muted">Date: 2025-09-01</span>
+    <a href="#aiboost">AI&nbsp;Boost</a></div>
+  </nav>
+
+  <main class="main">
+    <section id="intro" class="panel">
+      <h1>Da Vincy Codex · RPPv5 · FULL FINAL</h1>
+      <p class="muted">Plantilla <b>final</b> con <b>menú lateral fijo</b>, <b>barra superior sticky</b>, <b>secciones colapsables</b> con resumen, <b>botones “Copiar”</b>, <span class="gloss" data-key="Gantt">Gantt</span> interactivo y <b>Glosario Hover</b>. Optimizada para foco y ejecución.</p>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" onclick="expandAll()">Expandir todo</button>
+        <button class="btn" onclick="collapseAll()">Colapsar todo</button>
+      </div>
+    </section>
+
+    <section id="gantt" class="panel">
+      <h2>🗂️ Panel Gantt</h2>
+      <p class="muted">Marca fases para calcular el avance y mantener foco.</p>
+      <div class="row">
+        <label class="phase"><input type="checkbox" class="phasecheck" onchange="recalc()"> Discovery</label>
+        <label class="phase"><input type="checkbox" class="phasecheck" onchange="recalc()"> Scoping</label>
+        <label class="phase"><input type="checkbox" class="phasecheck" onchange="recalc()"> Build</label>
+        <label class="phase"><input type="checkbox" class="phasecheck" onchange="recalc()"> QA</label>
+        <label class="phase"><input type="checkbox" class="phasecheck" onchange="recalc()"> Launch</label>
+      </div>
+      <div class="progress" style="margin-top:10px"><div class="bar" id="bar" style="width:0%"></div></div>
+      <p id="pct" class="muted">0% completado</p>
+    </section>
+
+    <section id="deliverables" class="panel">
+      <h2>📦 Entregables</h2>
+      <p class="muted">Resumen del paquete.</p>
+      <details open>
+        <summary>Ver detalles</summary>
+        <ul>
+          <li>README.md</li>
+          <li>html/full.html</li>
+          <li>assets/glossary.json</li>
+          <li>LOG.txt</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="library" class="panel">
+      <h2>📚 Biblioteca & Copy</h2>
+      <p class="muted">Snippets con botón “Copiar”.</p>
+      <details open>
+        <summary>Mensajes clave</summary>
+        <div class="copyblock" style="margin-top:8px">
+          <textarea id="m1">Hey, I like it. I can pay [$XXX] and get it done in 24–48 hrs...</textarea>
+          <div class="row" style="margin-top:6px">
+            <button class="btn" onclick="copyById('m1')">Copiar</button>
+          </div>
+        </div>
+      </details>
+      <details>
+        <summary>Plantillas</summary>
+        <div class="copyblock" style="margin-top:8px">
+          <pre id="tpl1"># README
+- Objetivo
+- Alcance
+- Entregables
+- QA/Backlog</pre>
+          <div class="row" style="margin-top:6px">
+            <button class="btn" onclick="copyText('#tpl1')">Copiar</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section id="glossary" class="panel">
+      <h2>💬 Glosario Hover</h2>
+      <p class="muted">Pasa el cursor por conceptos con subrayado punteado para ver la definición.</p>
+      <p>Protocolos: <span class="gloss" data-key="RPPv5">RPPv5</span>, <span class="gloss" data-key="Clipboard">Clipboard</span>, <span class="gloss" data-key="Sidebar">Sidebar</span>.</p>
+    </section>
+
+    <section id="log" class="panel">
+      <h2>📝 LOG</h2>
+      <details open>
+        <summary>FULL FINAL — 2025-09-01</summary>
+        <ul>
+          <li>Codex aplicado desde cero.</li>
+          <li>Sidebar + top sticky + colapsables.</li>
+          <li>Copiar (Clipboard API) y hover glossary.</li>
+          <li>Gantt interactivo (+% completado).</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <div id="tooltip"></div>
+
+<script id="glossary-inline" type="application/json">{
+  "RPPv5": "Response Packaging Protocol v5 — protocolo para empaquetar entregas (HTML Full, README, LOG).",
+  "Backlog": "Lista priorizada de mejoras pendientes, con dueños y fechas.",
+  "Gantt": "Fases del flujo: Discovery, Scoping, Build, QA, Launch.",
+  "Clipboard": "Botón que copia el contenido como si hicieras Ctrl+C, usando la Clipboard API.",
+  "Sidebar": "Menú de navegación lateral fijo con anclas por sección."
+}</script>
+<script>
+// Mobile sidebar toggle
+const sidebar = document.getElementById('sidebar');
+const hamburger = document.getElementById('hamburger');
+hamburger?.addEventListener('click', ()=> sidebar.classList.toggle('open'));
+
+// Theme toggle with localStorage
+const root = document.documentElement;
+const saved = localStorage.getItem('rpp_theme');
+if (saved) root.setAttribute('data-theme', saved);
+document.getElementById('themeToggle').addEventListener('click', ()=>{
+  const cur = root.getAttribute('data-theme') === 'light' ? '' : 'light';
+  if (cur) root.setAttribute('data-theme', cur); else root.removeAttribute('data-theme');
+  localStorage.setItem('rpp_theme', root.getAttribute('data-theme') || '');
+});
+
+// Smooth anchor + active section highlighting
+const links = Array.from(document.querySelectorAll('.nav a, .topinner a'));
+links.forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href').slice(1);
+  const target = document.getElementById(id);
+  if (target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
+}));
+const sections = Array.from(document.querySelectorAll('main section'));
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      const id = entry.target.id;
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px', threshold: 0.01 });
+sections.forEach(s => observer.observe(s));
+
+// Expand/Collapse helpers
+function expandAll(){ document.querySelectorAll('details').forEach(d=>d.open=true); }
+function collapseAll(){ document.querySelectorAll('details').forEach(d=>d.open=false); }
+
+// Copy helpers + toast
+function toast(msg){
+  const n = document.createElement('div');
+  n.textContent = msg;
+  n.style.position='fixed';n.style.bottom='16px';n.style.right='16px';
+  n.style.background='rgba(34,197,94,.95)';n.style.color='#0b1220';
+  n.style.padding='8px 12px';n.style.borderRadius='10px';n.style.zIndex='9999';
+  document.body.appendChild(n); setTimeout(()=>n.remove(),900);
+}
+function copyById(id){
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(el.value || '').then(()=>toast('Copiado'));
+  } else {
+    el.select(); document.execCommand('copy'); toast('Copiado');
+  }
+}
+function copyText(sel){
+  const el = document.querySelector(sel);
+  if (!el) return;
+  const text = el.textContent || '';
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(text).then(()=>toast('Copiado'));
+  } else {
+    const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast('Copiado'); } finally{ ta.remove(); }
+  }
+}
+
+// Gantt percentage
+function recalc(){
+  const checks = [...document.querySelectorAll('.phasecheck')];
+  const done = checks.filter(c=>c.checked).length;
+  const pct = Math.round(100*done/Math.max(1,checks.length));
+  document.getElementById('bar').style.width = pct + '%';
+  document.getElementById('pct').textContent = pct + '% completado';
+}
+recalc();
+
+// Hover Glossary (dynamic load + fallback)
+let GLOSS = null;
+async function loadGlossary(){
+  try{
+    const r = await fetch('../assets/glossary.json');
+    if(r.ok){ GLOSS = await r.json(); }
+  }catch(e){/* ignore */}
+  if(!GLOSS){
+    try{ GLOSS = JSON.parse(document.getElementById('glossary-inline').textContent); }
+    catch(e){ GLOSS = {}; }
+  }
+  bindGloss();
+}
+function bindGloss(){
+  const tip = document.getElementById('tooltip');
+  document.querySelectorAll('.gloss').forEach(el=>{
+    el.addEventListener('mousemove', (ev)=>{
+      const key = el.getAttribute('data-key');
+      const txt = (GLOSS && GLOSS[key]) ? GLOSS[key] : key;
+      tip.textContent = txt; tip.style.display='block';
+      tip.style.left = (ev.clientX + 12) + 'px'; tip.style.top = (ev.clientY + 12) + 'px';
+    });
+    el.addEventListener('mouseleave', ()=> tip.style.display='none');
+  });
+}
+loadGlossary();
+
+// ===== AI Boost =====
+let AI_DATA = [];
+async function loadAI(){
+  try{
+    const r = await fetch('../assets/ai_sources.json');
+    if(r.ok){ AI_DATA = await r.json(); }
+  }catch(e){
+    AI_DATA = [];
+  }
+  renderAI();
+}
+function reloadAI(){ loadAI(); }
+function renderAI(){
+  const grid = document.getElementById('ai-grid');
+  if(!grid) return;
+  grid.innerHTML = '';
+  AI_DATA.forEach((item, idx)=>{
+    const card = document.createElement('div');
+    card.className = 'panel';
+    card.style.margin = '0';
+    const title = document.createElement('h3'); title.textContent = item.name || ('AI #' + (idx+1));
+    const desc = document.createElement('p'); desc.className='muted'; desc.textContent = item.usecase || '';
+    const pre = document.createElement('pre'); pre.textContent = item.prompt || '';
+    pre.id = 'ai_prompt_' + idx;
+    const row = document.createElement('div'); row.className='row'; row.style.marginTop='6px';
+    const btn = document.createElement('button'); btn.className='btn'; btn.textContent='Copiar prompt';
+    btn.setAttribute('aria-label', 'Copiar prompt ' + (item.name || idx+1));
+    btn.addEventListener('click', ()=> copyText('#'+pre.id));
+    row.appendChild(btn);
+    card.appendChild(title); card.appendChild(desc); card.appendChild(pre); card.appendChild(row);
+    grid.appendChild(card);
+  });
+}
+function copyAIOverview(){
+  const lines = AI_DATA.map(x=> `- ${x.name}: ${x.usecase}`);
+  const ta = document.createElement('textarea'); ta.value = lines.join('\n');
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); toast('Copiado'); } finally{ ta.remove(); }
+}
+// Hook loader
+document.addEventListener('DOMContentLoaded', loadAI);
+
+</script>
+</body>
+</html>
